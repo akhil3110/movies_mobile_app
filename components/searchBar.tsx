@@ -5,11 +5,15 @@ import { Image, TextInput, View } from 'react-native'
 interface props {
     onPress?: () => void,
     PlaceHolder: string 
+    value: string
+    onChangeText: (text:string) => void
 }
 
 const SearchBar = ({
     onPress,
-    PlaceHolder
+    PlaceHolder,
+    value,
+    onChangeText
 }: props) => {
   return (
     <View className='flex-row items-center bg-dark-200 rounded-full px-5 py-4'>
@@ -17,8 +21,8 @@ const SearchBar = ({
       <TextInput  
         onPress={onPress}
         placeholder= {PlaceHolder}
-        value=''
-        onChangeText={() => {}}
+        value={value}
+        onChangeText={onChangeText}
         placeholderTextColor={"#ab8bff"}
         className='flex-1 ml-2 text-white'
       />
