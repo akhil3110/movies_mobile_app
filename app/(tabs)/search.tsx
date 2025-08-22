@@ -3,6 +3,7 @@ import SearchBar from '@/components/searchBar'
 import { icons } from '@/constants/icons'
 import { images } from '@/constants/images'
 import { fetchMovies } from '@/services/api'
+import { updateSearchCount } from '@/services/appwrite'
 import useFetch from '@/services/useFetch'
 import React, { useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, Image, Text, View } from 'react-native'
@@ -12,7 +13,7 @@ const search = () => {
   const [searchQuery,setSearchQuery] = useState("")
 
   const {
-    data: movies = [], 
+    data: movies, 
     loading, 
     error,
     refetch: loadMovies,
@@ -20,10 +21,15 @@ const search = () => {
   } = useFetch(() => fetchMovies({query: searchQuery}),false)
 
   useEffect(() => {
-
+    // updateSearchCount(searchQuery,movies[0])
     const timeOutId =setTimeout(async () => {
       if(searchQuery.trim()){
         await loadMovies()
+        console.log(movies[0], "Search.tsx")
+        if(movies.length > 0 && movies?.[0]){
+          console.log("in if case")
+          await updateSearchCount(searchQuery,movies[0])
+        }
       } else {
         reset()
       }
