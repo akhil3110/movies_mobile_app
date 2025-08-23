@@ -27,7 +27,7 @@ const MovieCard = ({
             </View>
             <View className='flex-row items-center justify-between'>
                 <Text className='text-xs text-light-300 font-medium mt-1'>{release_date.split('-')[0]}</Text>
-                <Text className='text-xs font-md text-light-300 uppercase'>Movie</Text>
+                <Text className='text-xs font-medium text-light-300 uppercase'>Movie</Text>
             </View>
         </TouchableOpacity>
     </Link>

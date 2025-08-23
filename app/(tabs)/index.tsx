@@ -69,8 +69,7 @@ export default function Index() {
               />
             </View>
           )}
-          <>
-            <Text className="text-lg text-white font-bold mt-5 mb-3">Latest Movies</Text>
+          <Text className="text-lg text-white font-bold mt-5 mb-3">Latest Movies</Text>
             
             <FlatList 
               data={movies}
@@ -79,7 +78,7 @@ export default function Index() {
                   {...item}
                 />
               )}
-              keyExtractor={(item) => item.id}
+              keyExtractor={(item) => item.id.toString()}
               numColumns={3}
               columnWrapperStyle= {{
                 justifyContent: "flex-start",
@@ -90,7 +89,6 @@ export default function Index() {
               className="mt-2 pb-32"
               scrollEnabled={false}
             />
-          </>
           </View>
         )}
       </ScrollView>
